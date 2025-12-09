@@ -1,4 +1,52 @@
-# 🔬 Case Study: Analysis of Rating Metrics and Figma Plugin Characteristics for Classification of Popularity and Commerciality Levels
+# (ID) Studi Kasus: Analisis Metrik Rating dan Karakteristik Plugin Figma untuk Klasifikasi Tingkat Popularitas dan Komersialitas
+
+## 1. Pendahuluan dan Tujuan Studi
+
+Studi ini menggunakan *dataset* buatan yang terdiri dari 213 *record* berbagai plugin Figma untuk menganalisis hubungan antara kepuasan pengguna (metrik rating) dan karakteristik dasar plugin (status komersial dan keberadaan web).
+
+Tujuan utama adalah **untuk menentukan faktor mana (Status Berbayar dan Keberadaan Web) yang secara signifikan mempengaruhi popularitas keseluruhan sebuah plugin (diukur dari volume dan distribusi rating 5 bintang)**, serta menetapkan kerangka kerja untuk mengklasifikasikan plugin berdasarkan profil komersial dan persepsi pengguna.
+
+## 2. Gambaran Umum Dataset (data.csv)
+
+Analisis ini didasarkan pada *dataset* terstruktur yang menampilkan 8 variabel berbeda untuk setiap 213 plugin:
+
+| Nama Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `nama plugin` | String | Pengenal unik untuk plugin. |
+| `rating 5` | Integer | Jumlah pengguna yang memberikan rating **5 bintang** (Kepuasan Tertinggi). |
+| `rating 4` | Integer | Jumlah pengguna yang memberikan rating 4 bintang. |
+| `rating 3` | Integer | Jumlah pengguna yang memberikan rating 3 bintang. |
+| `rating 2` | Integer | Jumlah pengguna yang memberikan rating 2 bintang. |
+| `rating 1` | Integer | Jumlah pengguna yang memberikan rating **1 bintang** (Kepuasan Terendah). |
+| `berbayar` | Boolean | **TRUE** jika plugin berbayar/freemium, **FALSE** jika sepenuhnya gratis. |
+| `memiliki web` | Boolean | **TRUE** jika plugin memiliki dokumentasi/situs web eksternal khusus. |
+
+## 3. Pertanyaan Penelitian Utama
+
+Analisis ini berupaya menjawab pertanyaan-pertanyaan berikut:
+
+* **Dampak Status Komersial:** Apakah plugin berbayar (`berbayar = TRUE`) menunjukkan volume rating 5 bintang yang secara signifikan lebih tinggi atau lebih rendah dibandingkan dengan plugin gratis?
+* **Korelasi Keberadaan Web:** Apakah keberadaan situs web eksternal khusus (`memiliki web = TRUE`) berkorelasi dengan distribusi rating yang lebih baik (yaitu, lebih sedikit rating 1 dan 2 bintang) dan kepuasan keseluruhan yang lebih tinggi?
+* **Pengukuran Popularitas:** Bagaimana cara menggabungkan jumlah rating mentah (misalnya, menggunakan rata-rata tertimbang atau perkiraan Total Basis Pengguna yang berasal dari rating) untuk menciptakan satu metrik tunggal yang kuat untuk **Tingkat Popularitas Plugin**?
+* **Klasifikasi:** Bagaimana kita dapat menggunakan karakteristik (`berbayar`, `memiliki web`) dan Tingkat Popularitas yang dihitung untuk mengklasifikasikan plugin ke dalam kategori yang berbeda, seperti:
+    * *Komersialitas Tinggi, Kepuasan Tinggi*
+    * *Komersialitas Rendah, Adopsi Tinggi*
+    * *Plugin Niche/Utilitas*
+
+## 4. Langkah-Langkah Analisis yang Diusulkan
+
+1.  **Transformasi Data:** Hitung **Rata-Rata Tertimbang Rating** (Weighted Average Rating/WAR) dan **Perkiraan Total Basis Pengguna** (Jumlah dari semua rating) untuk setiap plugin.
+2.  **Analisis Data Eksploratif (ADE):** Visualisasikan distribusi rating 5 bintang di antara dua variabel Boolean (`berbayar` dan `memiliki web`) menggunakan *box plot* atau *bar chart*.
+3.  **Pengujian Hipotesis:** Lakukan Uji-T atau ANOVA untuk mengkonfirmasi secara statistik hubungan antara fitur Boolean dan WAR.
+4.  **Model Klasifikasi:** Terapkan algoritma *machine learning* yang sesuai (misalnya, **Decision Tree** atau **Regresi Logistik**, serupa dengan model yang disebutkan dalam struktur judul asli) untuk memprediksi atau mengklasifikasikan **Tingkat Popularitas** (misalnya, Rendah, Sedang, Tinggi) berdasarkan `berbayar`, `memiliki web`, dan jumlah rating lainnya.
+
+## 5. Hasil yang Diharapkan
+
+Hasil yang diharapkan adalah serangkaian **wawasan yang dapat ditindaklanjuti** untuk pengembang plugin Figma, yang secara jelas menunjukkan apakah berinvestasi dalam komersialisasi (menjadikannya berbayar) atau berinvestasi dalam dukungan eksternal (membuat situs web/dokumen khusus) menawarkan keuntungan signifikan dalam mencapai kepuasan pengguna yang tinggi dan adopsi yang luas.
+
+---
+
+# (EN) Case Study: Analysis of Rating Metrics and Figma Plugin Characteristics for Classification of Popularity and Commerciality Levels
 
 ## 1. Introduction and Study Objective
 
